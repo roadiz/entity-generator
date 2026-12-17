@@ -13,16 +13,16 @@ final class EntityGeneratorApiFilterTest extends TestCase
 {
     use NodeTypeAwareTestTrait;
 
-    private const array OPTIONS = [
+    private const OPTIONS = [
         'parent_class' => '\mock\Entity\NodesSources',
         'node_class' => '\mock\Entity\Node',
         'translation_class' => '\mock\Entity\Translation',
         'document_class' => '\mock\Entity\Document',
-        'document_base_class' => '\mock\Models\BaseDocumentInterface',
         'document_proxy_class' => '\mock\Entity\NodesSourcesDocument',
         'custom_form_class' => '\mock\Entity\CustomForm',
         'custom_form_proxy_class' => '\mock\Entity\NodesSourcesCustomForm',
         'repository_class' => '\mock\Entity\Repository\NodesSourcesRepository',
+        'namespace' => '\RZ\Roadiz\EntityGenerator\Tests\Mocks\GeneratedNodesSources',
         'use_native_json' => true,
         'use_api_platform_filters' => true,
     ];
@@ -49,10 +49,6 @@ final class EntityGeneratorApiFilterTest extends TestCase
             $nodeType,
             $this->getMockNodeTypeResolver(),
             $this->getMockDefaultValuesResolver(),
-            new SimpleNodeTypeClassLocator(
-                'RZ\Roadiz\EntityGenerator\Tests\Mocks\GeneratedNodesSources',
-                'RZ\Roadiz\EntityGenerator\Tests\Mocks\GeneratedNodesSources\Repository',
-            ),
             self::OPTIONS,
         ))->getClassContent();
     }
