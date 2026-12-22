@@ -79,7 +79,7 @@ final class EntityGeneratorApiFilterTest extends TestCase
      */
     private function propertyAttributes(string $content, string $property): string
     {
-        $end = strpos($content, ' $'.$property.' ');
+        $end = strpos($content, ' $' . $property . ' ');
         self::assertNotFalse($end, sprintf('Property "%s" is missing.', $property));
         $start = strrpos(substr($content, 0, $end), "\n    /**");
         self::assertNotFalse($start);
